@@ -4,6 +4,7 @@ namespace Ecom2.Services.CouponAPI.Models
 {
     public class Coupon
     {
+        //Coupon Model
         [Key]
         public int CouponId { get; set; }
         [Required]
