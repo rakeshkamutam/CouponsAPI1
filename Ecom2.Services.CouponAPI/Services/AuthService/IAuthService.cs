@@ -1,4 +1,5 @@
-﻿using Ecom2.Services.CouponAPI.Models.AuthModel.AuthModelDto;
+﻿using Ecom2.Services.CouponAPI.Models.AuthModel;
+using Ecom2.Services.CouponAPI.Models.AuthModel.AuthModelDto;
 
 namespace Ecom2.Services.CouponAPI.Services.AuthService
 {
@@ -6,6 +7,7 @@ namespace Ecom2.Services.CouponAPI.Services.AuthService
     {
         Task<AuthResponseDto?> RegisterAsync(RegisterDto dto);
         Task<AuthResponseDto?> LoginAsync(LoginDto dto);
+        Task<User?> FindByEmailAsync(string email);
     }
 
 }

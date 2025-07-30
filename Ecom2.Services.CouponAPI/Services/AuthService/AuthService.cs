@@ -49,10 +49,16 @@ namespace Ecom2.Services.CouponAPI.Services.AuthService
 
             return new AuthResponseDto
             {
+                UserId = user.Id,
                 Token = JwtTokenHelper.GenerateToken(user, _config),
                 Email = user.Email,
                 UserName = user.UserName
             };
+        }
+
+        public async Task<User?> FindByEmailAsync(string email)
+        {
+            return await _context.Users.FirstOrDefaultAsync(u => u.Email.ToLower() == email.ToLower());
         }
     }
 

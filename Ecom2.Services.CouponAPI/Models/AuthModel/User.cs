@@ -1,4 +1,6 @@
-﻿namespace Ecom2.Services.CouponAPI.Models.AuthModel
+﻿using Ecom2.Services.CouponAPI.Models.ChatModel;
+
+namespace Ecom2.Services.CouponAPI.Models.AuthModel
 {
     public class User
     {
