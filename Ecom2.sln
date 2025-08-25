@@ -13,7 +13,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{A2
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ecom2.Services.CouponAPI", "Ecom2.Services.CouponAPI\Ecom2.Services.CouponAPI.csproj", "{8ED8A9A4-DEA3-4E25-874A-EEC9BCA0BEC8}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ecom2.Web", "Ecom2\Ecom2.Web.csproj", "{98D33E3A-6992-43C4-96EE-F31E8A1ABFB7}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ecom2.Web", "Ecom2\Ecom2.Web.csproj", "{98D33E3A-6992-43C4-96EE-F31E8A1ABFB7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "APIGateway", "APIGateway\APIGateway.csproj", "{98BCA4A4-C1B1-42E2-8ED0-3F3A938B19ED}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,6 +31,10 @@ Global
 		{98D33E3A-6992-43C4-96EE-F31E8A1ABFB7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{98D33E3A-6992-43C4-96EE-F31E8A1ABFB7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{98D33E3A-6992-43C4-96EE-F31E8A1ABFB7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{98BCA4A4-C1B1-42E2-8ED0-3F3A938B19ED}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98BCA4A4-C1B1-42E2-8ED0-3F3A938B19ED}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98BCA4A4-C1B1-42E2-8ED0-3F3A938B19ED}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98BCA4A4-C1B1-42E2-8ED0-3F3A938B19ED}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -36,6 +42,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{8ED8A9A4-DEA3-4E25-874A-EEC9BCA0BEC8} = {A2A9EE8E-631E-4ECB-BAEC-D57EDABD4229}
 		{98D33E3A-6992-43C4-96EE-F31E8A1ABFB7} = {7BDC9442-33C8-46C8-A8A1-83185AE4B1BE}
+		{98BCA4A4-C1B1-42E2-8ED0-3F3A938B19ED} = {CB1CABBE-79A7-47DB-A7DA-95DA1D47F1DE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {900918B6-E457-4A3D-B117-F15AEA0FFFFE}

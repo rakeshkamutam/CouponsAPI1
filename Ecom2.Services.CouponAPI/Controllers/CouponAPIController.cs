@@ -5,29 +5,53 @@ using Ecom2.Services.CouponAPI.Models.Dto;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using System.Linq;
 
 namespace Ecom2.Services.CouponAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    //[Authorize]
     public class CouponAPIController : ControllerBase
     {
         private readonly AppDbContext _db;
         private ResponseDto _response;
         private IMapper _mapper;
-        public CouponAPIController(AppDbContext db, IMapper mapper)
+        private IMemoryCache _cache;  //16 ms without cache
+        private const string CouponCacheKey = "CouponsList";
+        private ILogger<CouponAPIController> _logger;
+        public CouponAPIController(AppDbContext db, IMapper mapper, IMemoryCache cache, ILogger<CouponAPIController> logger)
         {
             _db = db;
             _mapper = mapper;
             _response = new ResponseDto();
+            _cache = cache;
+            _logger = logger;
         }
         [HttpGet]
         public ResponseDto Get([FromQuery] int? pageNumber, int? pageSize)
         {
             try
             {
+                if (_cache.TryGetValue(CouponCacheKey, out IEnumerable<Coupon> coupons))
+                {
+                    _logger.LogInformation("Found in cache");
+                }
+                else
+                {
+                    _logger.LogInformation("Fetching from database");
+                    // If not in cache, fetch from DB
+                    coupons = _db.Coupons.ToList();
+
+                    // Set cache options (optional: set expiration)
+                    var cacheEntryOptions = new MemoryCacheEntryOptions()
+                        .SetSlidingExpiration(TimeSpan.FromMinutes(30)); // Adjust as needed
+
+                    // Save data in cache
+                    _cache.Set(CouponCacheKey, coupons, cacheEntryOptions);
+
+                }
                 IEnumerable<Coupon> objList = _db.Coupons.ToList();
 
                 //pagination
@@ -53,6 +77,7 @@ namespace Ecom2.Services.CouponAPI.Controllers
             }
             return _response;
         }
+
         [HttpGet]
         [Route("{id:int}")]
         public ResponseDto Get(int id)

@@ -43,6 +43,13 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
+// Logging is automatically set up from appsettings.json
+// You can add more providers if needed
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole(); // Logs to console
+
+builder.Services.AddMemoryCache();
+
 IMapper mapper = MappingConfig.RegisterMaps().CreateMapper();
 builder.Services.AddSingleton(mapper);
 builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
